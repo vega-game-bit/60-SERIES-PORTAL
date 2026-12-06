@@ -142,30 +142,7 @@ if (!response.ok) {
 
     const records = await response.json();
 
-    // プレイヤーごとの最高スコアを取得
-    const bestScores = new Map();
-
-    records.forEach((record) => {
-
-      const playerKey = record.player_id
-        ? `id:${record.player_id}`
-        : `name:${record.player_name.trim().toLowerCase()}`;
-
-      const previous = bestScores.get(playerKey);
-
-      if (
-        !previous ||
-        Number(record.score) > Number(previous.score)
-      ) {
-        bestScores.set(playerKey, record);
-      }
-
-    });
-
-    // スコア順に並び替えてTOP10を取得
-    const ranking = Array.from(bestScores.values())
-      .sort((a, b) => Number(b.score) - Number(a.score))
-      .slice(0, 10);
+const ranking = records.slice(0, 10);
 
     rankingBody.replaceChildren();
 
