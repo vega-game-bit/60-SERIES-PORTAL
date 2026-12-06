@@ -20,7 +20,7 @@ const SUPABASE_KEY =
   "sb_publishable_jQAc3NyMWGNT98nnFXXt4g_qqwAZWnB";
 
 // ========================================
-// GAME LINKS
+// GAME LINKS + GA4 TRACKING
 // ========================================
 
 document.querySelectorAll(".game-link").forEach((link) => {
@@ -32,6 +32,40 @@ document.querySelectorAll(".game-link").forEach((link) => {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+
+  // GA4 ゲームクリック計測
+  link.addEventListener("click", () => {
+
+    if (typeof gtag === "function") {
+
+      gtag("event", "game_click", {
+        game_name: key,
+        game_url: url
+      });
+
+    }
+
+  });
+});
+
+// ========================================
+// SNS CLICK TRACKING
+// ========================================
+
+document.querySelectorAll("[data-sns]").forEach((link) => {
+
+  link.addEventListener("click", () => {
+
+    if (typeof gtag === "function") {
+
+      gtag("event", "sns_click", {
+        sns_name: link.dataset.sns
+      });
+
+    }
+
+  });
+
 });
 
 // ========================================
