@@ -241,6 +241,35 @@
       font-size: 12px;
     }
 
+/* STATUS MANAGEMENT */
+
+.status-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #382344;
+}
+
+.status-control select {
+  padding: 10px;
+  background: #090611;
+  color: #fff;
+  border: 1px solid #70419a;
+  border-radius: 6px;
+}
+
+.status-control button {
+  padding: 10px 16px;
+}
+
+.status-control button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
     .report-status {
       display: inline-block;
       padding: 5px 10px;
@@ -811,102 +840,130 @@
     // RENDER REPORTS
     // =====================================
 
-    function renderReports() {
+function renderReports() {
 
-      const selectedGame = gameFilter.value;
+  const selectedGame = gameFilter.value;
+  const selectedStatus = statusFilter.value;
 
-      const selectedStatus = statusFilter.value;
+  const filteredReports = allReports.filter(report => {
 
-      const filteredReports = allReports.filter(report => {
+    const gameMatch =
+      selectedGame === "ALL" ||
+      report.game_id === selectedGame;
 
-        const gameMatch =
-          selectedGame === "ALL" ||
-          report.game_id === selectedGame;
+    const statusMatch =
+      selectedStatus === "ALL" ||
+      report.status === selectedStatus;
 
-        const statusMatch =
-          selectedStatus === "ALL" ||
-          report.status === selectedStatus;
+    return gameMatch && statusMatch;
 
-        return gameMatch && statusMatch;
-
-      });
-
-
-      if (filteredReports.length === 0) {
-
-        reportList.innerHTML = `
-          <div class="empty-message">
-            該当するバグ報告はありません。
-          </div>
-        `;
-
-        return;
-
-      }
+  });
 
 
-      reportList.innerHTML = filteredReports.map(report => {
+  if (filteredReports.length === 0) {
 
-        const date = new Date(report.created_at);
+    reportList.innerHTML = `
+      <div class="empty-message">
+        該当するバグ報告はありません。
+      </div>
+    `;
 
-        const formattedDate = date.toLocaleString("ja-JP", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
+    return;
 
-        const status = report.status || "未対応";
-
-        return `
-
-          <div class="report-card">
-
-            <div class="report-top">
-
-              <span class="report-game">
-                ${escapeHTML(report.game_id)}
-              </span>
-
-              <span class="report-date">
-                ${formattedDate}
-              </span>
-
-            </div>
+  }
 
 
-            <span class="report-category">
-              ${escapeHTML(report.category)}
-            </span>
+  reportList.innerHTML = filteredReports.map(report => {
+
+    const date = new Date(report.created_at);
+
+    const formattedDate = date.toLocaleString("ja-JP", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+    const status = report.status || "未対応";
+
+    return `
+
+      <div class="report-card">
+
+        <div class="report-top">
+
+          <span class="report-game">
+            ${escapeHTML(report.game_id)}
+          </span>
+
+          <span class="report-date">
+            ${formattedDate}
+          </span>
+
+        </div>
 
 
-            <div class="report-description">${escapeHTML(report.description)}</div>
+        <span class="report-category">
+          ${escapeHTML(report.category)}
+        </span>
 
 
-            <div class="report-info">
+        <div class="report-description">${escapeHTML(report.description)}</div>
 
-              <span>
-                端末：${escapeHTML(report.device)}
-              </span>
 
-              <span>
-                ブラウザ：${escapeHTML(report.browser)}
-              </span>
+        <div class="report-info">
 
-              <span class="report-status status-${status}">
-                ${escapeHTML(status)}
-              </span>
+          <span>
+            端末：${escapeHTML(report.device)}
+          </span>
 
-            </div>
+          <span>
+            ブラウザ：${escapeHTML(report.browser)}
+          </span>
 
-          </div>
+          <span class="report-status status-${status}">
+            ${escapeHTML(status)}
+          </span>
 
-        `;
+        </div>
 
-      }).join("");
 
-    }
+        <div class="status-control">
+
+          <select class="status-select" data-id="${escapeHTML(report.id)}">
+
+            <option value="未対応" ${status === "未対応" ? "selected" : ""}>
+              未対応
+            </option>
+
+            <option value="対応中" ${status === "対応中" ? "selected" : ""}>
+              対応中
+            </option>
+
+            <option value="修正済み" ${status === "修正済み" ? "selected" : ""}>
+              修正済み
+            </option>
+
+          </select>
+
+
+          <button
+            class="status-update-button"
+            data-id="${escapeHTML(report.id)}"
+          >
+            状況を更新
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
 
 
     // =====================================
@@ -931,6 +988,105 @@
 
     }
 
+// =====================================
+// UPDATE REPORT STATUS
+// =====================================
+
+async function updateReportStatus(id, newStatus) {
+
+  const validStatuses = [
+    "未対応",
+    "対応中",
+    "修正済み"
+  ];
+
+  if (!validStatuses.includes(newStatus)) {
+    showAdminMessage("不正な対応状況です。", "error");
+    return;
+  }
+
+  const report = allReports.find(item => item.id === id);
+
+  if (!report) {
+    showAdminMessage("対象の報告が見つかりません。", "error");
+    return;
+  }
+
+  try {
+
+    const {
+      error
+    } = await supabaseClient
+      .from("bug_reports")
+      .update({
+        status: newStatus
+      })
+      .eq("id", id);
+
+    if (error) {
+      throw error;
+    }
+
+    // ローカルデータを更新
+
+    report.status = newStatus;
+
+    // 件数と一覧を再表示
+
+    updateSummary();
+
+    renderReports();
+
+    showAdminMessage(
+      "対応状況を更新しました！",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    showAdminMessage(
+      "更新に失敗しました：" + error.message,
+      "error"
+    );
+
+  }
+
+}
+
+
+// =====================================
+// STATUS UPDATE EVENTS
+// =====================================
+
+reportList.addEventListener("click", async (event) => {
+
+  const button = event.target.closest(".status-update-button");
+
+  if (!button) {
+    return;
+  }
+
+  const id = button.dataset.id;
+
+  const card = button.closest(".report-card");
+
+  const select = card.querySelector(".status-select");
+
+  const newStatus = select.value;
+
+  button.disabled = true;
+
+  button.textContent = "更新中...";
+
+  await updateReportStatus(id, newStatus);
+
+  button.disabled = false;
+
+  button.textContent = "状況を更新";
+
+});
 
     // =====================================
     // FILTER EVENTS
