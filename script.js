@@ -7,7 +7,8 @@
 const GAME_URLS = {
   survival: "https://vega-game-bit.github.io/SURVIVAL-60/",
   rogue: "https://vega-game-bit.github.io/ROGUE-60/",
-  block: "https://vega-game-bit.github.io/BLOCK-60/"
+  block: "https://vega-game-bit.github.io/BLOCK-60/",
+  dungeon: "https://vega-game-bit.github.io/DUNGEON-60/"
 };
 
 // ========================================
