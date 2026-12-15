@@ -109,7 +109,8 @@ const rankingUpdated = document.getElementById("rankingUpdated");
 const GAME_NAMES = {
   "SURVIVAL-60": "SURVIVAL 60",
   "ROGUE-60": "ROGUE 60",
-  "BLOCK60": "BLOCK60"
+  "BLOCK60": "BLOCK60",
+"DUNGEON-60": "DUNGEON 60"
 };
 
 let currentGame = "SURVIVAL-60";
