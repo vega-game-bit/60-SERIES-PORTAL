@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>60 SERIES | ADMIN</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #090611;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .admin-container {
+      width: 100%;
+      max-width: 420px;
+      padding: 35px 25px;
+      background: #171020;
+      border: 1px solid #553080;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #bd7bff;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #aaa;
+      margin-bottom: 30px;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #090611;
+      border: 1px solid #553080;
+      border-radius: 7px;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      background: #9b4dff;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #bd7bff;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      color: #8cffb0;
+    }
+
+    .error {
+      color: #ff7777;
+    }
+
+    #adminPanel {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="admin-container">
+
+    <div id="loginPanel">
+
+      <h1>60 SERIES</h1>
+      <p class="subtitle">ADMINISTRATOR LOGIN</p>
+
+      <input
+        type="email"
+        id="email"
+        placeholder="メールアドレス"
+        autocomplete="username"
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="パスワード"
+        autocomplete="current-password"
+      >
+
+      <button id="loginButton">
+        LOGIN
+      </button>
+
+    </div>
+
+    <div id="adminPanel">
+
+      <h1>ADMIN</h1>
+      <p class="subtitle">管理者としてログインしました。</p>
+
+      <p id="adminEmail"></p>
+
+      <button id="logoutButton">
+        LOGOUT
+      </button>
+
+    </div>
+
+    <p id="message"></p>
+
+  </div>
+
+
+  <!-- SUPABASE -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+
+    // =====================================
+    // SUPABASE SETTINGS
+    // =====================================
+
+    const SUPABASE_URL = "https://gntedyfhzwfzqzoeuopr.supabase.co";
+
+    const SUPABASE_KEY = "sb_publishable_jQAc3NyMWGNT98nnFXXt4g_qqwAZWnB";
+
+
+    const ADMIN_UID = "7eec4261-ea5e-47b3-b404-231d11242a4b";
+
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+
+    // =====================================
+    // ELEMENTS
+    // =====================================
+
+    const loginPanel = document.getElementById("loginPanel");
+    const adminPanel = document.getElementById("adminPanel");
+
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    const loginButton = document.getElementById("loginButton");
+    const logoutButton = document.getElementById("logoutButton");
+
+    const message = document.getElementById("message");
+    const adminEmail = document.getElementById("adminEmail");
+
+
+    // =====================================
+    // MESSAGE
+    // =====================================
+
+    function showMessage(text, type) {
+
+      message.textContent = text;
+
+      message.className = type;
+
+    }
+
+
+    // =====================================
+    // CHECK ADMIN
+    // =====================================
+
+    async function checkAdmin() {
+
+      const {
+        data: { session },
+        error
+      } = await supabaseClient.auth.getSession();
+
+      if (error) {
+        showMessage("ログイン状態を確認できませんでした。", "error");
+        return;
+      }
+
+      if (!session) {
+        loginPanel.style.display = "block";
+        adminPanel.style.display = "none";
+        return;
+      }
+
+      if (session.user.id !== ADMIN_UID) {
+
+        await supabaseClient.auth.signOut();
+
+        loginPanel.style.display = "block";
+        adminPanel.style.display = "none";
+
+        showMessage("管理者権限がありません。", "error");
+
+        return;
+      }
+
+      loginPanel.style.display = "none";
+      adminPanel.style.display = "block";
+
+      adminEmail.textContent = session.user.email;
+
+      showMessage("管理者認証に成功しました！", "success");
+
+    }
+
+
+    // =====================================
+    // LOGIN
+    // =====================================
+
+    loginButton.addEventListener("click", async () => {
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+
+        showMessage("メールアドレスとパスワードを入力してください。", "error");
+
+        return;
+      }
+
+      loginButton.disabled = true;
+
+      showMessage("ログイン中...", "");
+
+      try {
+
+        const {
+          data,
+          error
+        } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        if (data.user.id !== ADMIN_UID) {
+
+          await supabaseClient.auth.signOut();
+
+          throw new Error("このアカウントには管理者権限がありません。");
+
+        }
+
+        await checkAdmin();
+
+      } catch (error) {
+
+        console.error(error);
+
+        showMessage(error.message, "error");
+
+      } finally {
+
+        loginButton.disabled = false;
+
+      }
+
+    });
+
+
+    // =====================================
+    // LOGOUT
+    // =====================================
+
+    logoutButton.addEventListener("click", async () => {
+
+      await supabaseClient.auth.signOut();
+
+      loginPanel.style.display = "block";
+      adminPanel.style.display = "none";
+
+      emailInput.value = "";
+      passwordInput.value = "";
+
+      showMessage("ログアウトしました。", "success");
+
+    });
+
+
+    // =====================================
+    // INITIALIZE
+    // =====================================
+
+    checkAdmin();
+
+  </script>
+
+</body>
+</html>

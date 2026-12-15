@@ -508,3 +508,226 @@ a { color: inherit; text-decoration: none; }
 .ranking-table tbody tr.rank-3 td:nth-child(2) {
   font-weight: 900;
 }
+
+
+/* =====================================
+   BUG REPORT
+===================================== */
+
+.bug-report-section {
+  width: 100%;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.bug-report-content {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 35px 25px;
+
+  background: #110b20;
+  border: 1px solid rgba(155, 77, 255, 0.35);
+  border-radius: 12px;
+}
+
+.bug-report-label {
+  display: block;
+  margin-bottom: 12px;
+
+  color: #bd7bff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.bug-report-content h2 {
+  margin-bottom: 15px;
+
+  color: #ffffff;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.bug-report-content p {
+  margin-bottom: 25px;
+
+  color: #b9b1c5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.bug-report-button {
+  padding: 14px 35px;
+
+  background: #9b4dff;
+  border: none;
+  border-radius: 6px;
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bug-report-button:hover {
+  background: #bd7bff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 420px) {
+
+  .bug-report-section {
+    padding: 35px 15px;
+  }
+
+  .bug-report-content {
+    padding: 30px 18px;
+  }
+
+  .bug-report-content h2 {
+    font-size: 24px;
+  }
+
+}
+
+/* =====================================
+   BUG REPORT MODAL
+===================================== */
+
+.bug-report-modal {
+  display: none;
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.85);
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.bug-report-modal.active {
+  display: flex;
+}
+
+.bug-report-form {
+  position: relative;
+
+  width: 100%;
+  max-width: 500px;
+
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 35px 25px;
+
+  background: #110b20;
+
+  border: 1px solid rgba(155, 77, 255, 0.5);
+  border-radius: 12px;
+
+  color: #ffffff;
+}
+
+.bug-report-close {
+  position: absolute;
+
+  top: 12px;
+  right: 18px;
+
+  background: none;
+  border: none;
+
+  color: #bd7bff;
+
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.bug-report-description {
+  margin: 15px 0 25px;
+
+  color: #b9b1c5;
+  font-size: 14px;
+}
+
+#bugReportForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#bugReportForm label {
+  margin-top: 12px;
+
+  color: #bd7bff;
+
+  font-size: 13px;
+  font-weight: bold;
+}
+
+#bugReportForm select,
+#bugReportForm textarea {
+  width: 100%;
+
+  padding: 12px;
+
+  background: #090611;
+
+  border: 1px solid #493064;
+  border-radius: 6px;
+
+  color: #ffffff;
+
+  font-size: 14px;
+}
+
+#bugReportForm textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+#bugReportForm select:focus,
+#bugReportForm textarea:focus {
+  outline: none;
+  border-color: #9b4dff;
+}
+
+.bug-report-submit {
+  margin-top: 20px;
+
+  padding: 14px;
+
+  background: #9b4dff;
+
+  border: none;
+  border-radius: 6px;
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bug-report-submit:hover {
+  background: #bd7bff;
+}
+
+@media (max-width: 480px) {
+
+  .bug-report-form {
+    padding: 30px 18px;
+  }
+
+}

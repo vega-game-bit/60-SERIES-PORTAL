@@ -122,6 +122,129 @@
       <p class="games-footnote">MORE GAMES ARE COMING. <span>新たな挑戦を、続々追加予定。</span></p>
     </section>
 
+<!-- BUG REPORT -->
+<section class="bug-report-section">
+
+  <div class="bug-report-content">
+
+    <span class="bug-report-label">
+      HELP US IMPROVE
+    </span>
+
+    <h2>バグあった？💦</h2>
+
+<p>
+  ゲーム内でバグや不具合を見つけたら、<br>
+  下のBUG REPORTボタンから報告してね！
+</p>
+
+    <button
+      id="bugReportButton"
+      class="bug-report-button"
+      type="button"
+    >
+      🐛 BUG REPORT
+    </button>
+
+  </div>
+
+</section>
+
+<!-- BUG REPORT MODAL -->
+<div id="bugReportModal" class="bug-report-modal">
+
+  <div class="bug-report-form">
+
+    <button
+      id="closeBugReport"
+      class="bug-report-close"
+      type="button"
+    >
+      ×
+    </button>
+
+    <span class="bug-report-label">
+      60 SERIES SUPPORT
+    </span>
+
+    <h2>BUG REPORT</h2>
+
+    <p class="bug-report-description">
+      バグや不具合の内容を教えてください！
+    </p>
+
+    <form id="bugReportForm">
+
+      <!-- GAME -->
+      <label for="bugGame">対象ゲーム</label>
+
+      <select id="bugGame" required>
+        <option value="">選択してください</option>
+        <option value="PORTAL">ポータルサイト</option>
+        <option value="SURVIVAL60">SURVIVAL 60</option>
+        <option value="ROGUE60">ROGUE 60</option>
+        <option value="BLOCK60">BLOCK 60</option>
+        <option value="DUNGEON60">DUNGEON 60</option>
+      </select>
+
+      <!-- CATEGORY -->
+      <label for="bugCategory">報告カテゴリ</label>
+
+      <select id="bugCategory" required>
+        <option value="">選択してください</option>
+        <option value="動作不良">動作不良</option>
+        <option value="表示不良">表示不良</option>
+        <option value="ランキング">ランキング</option>
+        <option value="操作">操作</option>
+        <option value="その他">その他</option>
+      </select>
+
+      <!-- DESCRIPTION -->
+      <label for="bugDescription">不具合の内容</label>
+
+      <textarea
+        id="bugDescription"
+        placeholder="どのような問題が発生しましたか？"
+        rows="5"
+        required
+      ></textarea>
+
+      <!-- DEVICE -->
+      <label for="bugDevice">使用端末</label>
+
+      <select id="bugDevice" required>
+        <option value="">選択してください</option>
+        <option value="PC">PC</option>
+        <option value="スマートフォン">スマートフォン</option>
+        <option value="タブレット">タブレット</option>
+        <option value="その他">その他</option>
+      </select>
+
+      <!-- BROWSER -->
+      <label for="bugBrowser">ブラウザ</label>
+
+      <select id="bugBrowser" required>
+        <option value="">選択してください</option>
+        <option value="Chrome">Google Chrome</option>
+        <option value="Safari">Safari</option>
+        <option value="Edge">Microsoft Edge</option>
+        <option value="Firefox">Firefox</option>
+        <option value="その他">その他</option>
+      </select>
+
+      <button
+        type="submit"
+        class="bug-report-submit"
+      >
+        SUBMIT REPORT
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
 <section class="ranking-band" id="ranking">
   <div class="ranking-inner">
 
@@ -252,6 +375,8 @@
     </section>
   </main>
 
+
+
   <footer class="site-footer">
     <a class="footer-logo" href="#home">60 <span>SERIES</span></a>
     <p>PLAY. CHALLENGE. SURVIVE.</p>
@@ -259,5 +384,164 @@
   </footer>
 
   <script src="script.js"></script>
+
+<script>
+
+// =====================================
+// BUG REPORT MODAL
+// =====================================
+
+const bugReportButton =
+  document.getElementById("bugReportButton");
+
+const bugReportModal =
+  document.getElementById("bugReportModal");
+
+const closeBugReport =
+  document.getElementById("closeBugReport");
+
+const bugReportForm =
+  document.getElementById("bugReportForm");
+
+
+// OPEN MODAL
+
+bugReportButton.addEventListener("click", () => {
+
+  bugReportModal.classList.add("active");
+
+});
+
+
+// CLOSE MODAL
+
+function closeBugReportModal() {
+
+  bugReportModal.classList.remove("active");
+
+}
+
+closeBugReport.addEventListener(
+  "click",
+  closeBugReportModal
+);
+
+
+// CLICK OUTSIDE
+
+bugReportModal.addEventListener("click", (event) => {
+
+  if (event.target === bugReportModal) {
+    closeBugReportModal();
+  }
+
+});
+
+
+// ESC KEY
+
+document.addEventListener("keydown", (event) => {
+
+  if (event.key === "Escape") {
+    closeBugReportModal();
+  }
+
+});
+
+
+// =====================================
+// BUG REPORT SUBMIT
+// =====================================
+
+bugReportForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const submitButton =
+    bugReportForm.querySelector(".bug-report-submit");
+
+  // 連続送信防止
+  submitButton.disabled = true;
+  submitButton.textContent = "SENDING...";
+
+  // 入力データ取得
+  const reportData = {
+
+    game_id:
+      document.getElementById("bugGame").value,
+
+    category:
+      document.getElementById("bugCategory").value,
+
+    description:
+      document.getElementById("bugDescription").value.trim(),
+
+    device:
+      document.getElementById("bugDevice").value,
+
+    browser:
+      document.getElementById("bugBrowser").value
+
+  };
+
+  try {
+
+// =====================================
+// SUPABASE REST API SUBMIT
+// =====================================
+
+const response = await fetch(
+  `${SUPABASE_URL}/rest/v1/bug_reports`,
+  {
+    method: "POST",
+
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal"
+    },
+
+    body: JSON.stringify(reportData)
+
+  }
+);
+
+// エラーチェック
+if (!response.ok) {
+
+  const errorText = await response.text();
+
+  throw new Error(
+    `Supabase Error: ${response.status} ${errorText}`
+  );
+
+}
+
+    // 送信成功
+    alert("報告ありがとうございます！\nBUG REPORTを受け付けました！");
+
+    bugReportForm.reset();
+
+    bugReportModal.classList.remove("active");
+
+  } catch (error) {
+
+    console.error("BUG REPORT ERROR:", error);
+
+    alert(
+      "報告の送信に失敗しました。\n時間をおいて再度お試しください。"
+    );
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = "SUBMIT REPORT";
+
+  }
+
+});
+</script>
+
 </body>
 </html>
