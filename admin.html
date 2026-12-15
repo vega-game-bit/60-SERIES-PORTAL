@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>60 SERIES | ADMIN</title>
 
   <style>
@@ -16,32 +18,43 @@
       background: #090611;
       color: #fff;
       font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      padding: 30px 16px;
+    }
+
+    button,
+    select {
+      cursor: pointer;
     }
 
     .admin-container {
       width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #bd7bff;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #aaa;
+      margin-top: 0;
+      margin-bottom: 30px;
+      font-size: 13px;
+    }
+
+    /* LOGIN */
+
+    .login-box {
       max-width: 420px;
+      margin: 100px auto;
       padding: 35px 25px;
       background: #171020;
       border: 1px solid #553080;
       border-radius: 14px;
       text-align: center;
-    }
-
-    h1 {
-      color: #bd7bff;
-      margin-bottom: 8px;
-      letter-spacing: 2px;
-    }
-
-    .subtitle {
-      color: #aaa;
-      margin-bottom: 30px;
-      font-size: 13px;
     }
 
     input {
@@ -56,24 +69,25 @@
     }
 
     button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 8px;
+      padding: 12px 18px;
       background: #9b4dff;
       color: #fff;
       border: none;
       border-radius: 7px;
-      font-size: 15px;
       font-weight: bold;
-      cursor: pointer;
     }
 
     button:hover {
       background: #bd7bff;
     }
 
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     #message {
-      margin-top: 20px;
+      margin-top: 15px;
       font-size: 13px;
       line-height: 1.6;
       overflow-wrap: anywhere;
@@ -87,19 +101,217 @@
       color: #ff7777;
     }
 
+    /* ADMIN */
+
     #adminPanel {
       display: none;
     }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .logout-button {
+      background: #382344;
+      border: 1px solid #70419a;
+    }
+
+    /* SUMMARY */
+
+    .summary-box {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .summary-card {
+      flex: 1;
+      min-width: 150px;
+      background: #171020;
+      border: 1px solid #553080;
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .summary-label {
+      color: #aaa;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .summary-number {
+      font-size: 28px;
+      font-weight: bold;
+      color: #bd7bff;
+    }
+
+    /* FILTER */
+
+    .filter-box {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #171020;
+      padding: 18px;
+      border: 1px solid #382344;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-box select {
+      min-width: 160px;
+      padding: 11px;
+      background: #090611;
+      color: #fff;
+      border: 1px solid #70419a;
+      border-radius: 6px;
+    }
+
+    .refresh-button {
+      margin-left: auto;
+    }
+
+    /* REPORT */
+
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .report-card {
+      background: #171020;
+      border: 1px solid #553080;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .report-game {
+      color: #bd7bff;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .report-date {
+      color: #999;
+      font-size: 12px;
+    }
+
+    .report-category {
+      display: inline-block;
+      padding: 5px 10px;
+      background: #30203e;
+      border-radius: 5px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .report-description {
+      background: #090611;
+      padding: 15px;
+      border-radius: 7px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .report-info {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .report-status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .status-未対応 {
+      background: #5b2525;
+      color: #ffaaaa;
+    }
+
+    .status-対応中 {
+      background: #55451c;
+      color: #ffe08a;
+    }
+
+    .status-修正済み {
+      background: #194a32;
+      color: #9affbf;
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 50px 15px;
+      color: #aaa;
+      background: #171020;
+      border: 1px solid #382344;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+
+      body {
+        padding: 20px 12px;
+      }
+
+      .filter-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .filter-box select {
+        width: 100%;
+      }
+
+      .refresh-button {
+        margin-left: 0;
+      }
+
+      .summary-card {
+        min-width: 100%;
+      }
+
+    }
+
   </style>
+
 </head>
 
 <body>
 
   <div class="admin-container">
 
-    <div id="loginPanel">
+    <!-- LOGIN -->
+
+    <div id="loginPanel" class="login-box">
 
       <h1>60 SERIES</h1>
+
       <p class="subtitle">ADMINISTRATOR LOGIN</p>
 
       <input
@@ -120,22 +332,164 @@
         LOGIN
       </button>
 
+      <p id="message"></p>
+
     </div>
+
+
+    <!-- ADMIN -->
 
     <div id="adminPanel">
 
-      <h1>ADMIN</h1>
-      <p class="subtitle">管理者としてログインしました。</p>
+      <div class="admin-header">
 
-      <p id="adminEmail"></p>
+        <div>
 
-      <button id="logoutButton">
-        LOGOUT
-      </button>
+          <h1>60 SERIES ADMIN</h1>
+
+          <p class="subtitle">
+            BUG REPORT MANAGEMENT
+          </p>
+
+        </div>
+
+        <button
+          id="logoutButton"
+          class="logout-button"
+        >
+          LOGOUT
+        </button>
+
+      </div>
+
+
+      <!-- SUMMARY -->
+
+      <div class="summary-box">
+
+        <div class="summary-card">
+
+          <div class="summary-label">
+            TOTAL REPORTS
+          </div>
+
+          <div
+            class="summary-number"
+            id="totalCount"
+          >
+            0
+          </div>
+
+        </div>
+
+        <div class="summary-card">
+
+          <div class="summary-label">
+            未対応
+          </div>
+
+          <div
+            class="summary-number"
+            id="pendingCount"
+          >
+            0
+          </div>
+
+        </div>
+
+        <div class="summary-card">
+
+          <div class="summary-label">
+            対応中
+          </div>
+
+          <div
+            class="summary-number"
+            id="progressCount"
+          >
+            0
+          </div>
+
+        </div>
+
+        <div class="summary-card">
+
+          <div class="summary-label">
+            修正済み
+          </div>
+
+          <div
+            class="summary-number"
+            id="fixedCount"
+          >
+            0
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- FILTER -->
+
+      <div class="filter-box">
+
+        <select id="gameFilter">
+
+          <option value="ALL">すべてのゲーム</option>
+
+          <option value="PORTAL">PORTAL</option>
+
+          <option value="SURVIVAL60">SURVIVAL60</option>
+
+          <option value="ROGUE60">ROGUE60</option>
+
+          <option value="BLOCK60">BLOCK60</option>
+
+          <option value="DUNGEON60">DUNGEON60</option>
+
+        </select>
+
+
+        <select id="statusFilter">
+
+          <option value="ALL">すべての対応状況</option>
+
+          <option value="未対応">未対応</option>
+
+          <option value="対応中">対応中</option>
+
+          <option value="修正済み">修正済み</option>
+
+        </select>
+
+
+        <button
+          id="refreshButton"
+          class="refresh-button"
+        >
+          ↻ 再読み込み
+        </button>
+
+      </div>
+
+
+      <!-- REPORT LIST -->
+
+      <div
+        id="reportList"
+        class="report-list"
+      >
+
+        <div class="empty-message">
+          報告を読み込んでいます...
+        </div>
+
+      </div>
+
+      <p id="adminMessage"></p>
 
     </div>
-
-    <p id="message"></p>
 
   </div>
 
@@ -154,7 +508,6 @@
 
     const SUPABASE_KEY = "sb_publishable_jQAc3NyMWGNT98nnFXXt4g_qqwAZWnB";
 
-
     const ADMIN_UID = "7eec4261-ea5e-47b3-b404-231d11242a4b";
 
 
@@ -169,16 +522,31 @@
     // =====================================
 
     const loginPanel = document.getElementById("loginPanel");
+
     const adminPanel = document.getElementById("adminPanel");
 
     const emailInput = document.getElementById("email");
+
     const passwordInput = document.getElementById("password");
 
     const loginButton = document.getElementById("loginButton");
+
     const logoutButton = document.getElementById("logoutButton");
 
     const message = document.getElementById("message");
-    const adminEmail = document.getElementById("adminEmail");
+
+    const adminMessage = document.getElementById("adminMessage");
+
+    const reportList = document.getElementById("reportList");
+
+    const gameFilter = document.getElementById("gameFilter");
+
+    const statusFilter = document.getElementById("statusFilter");
+
+    const refreshButton = document.getElementById("refreshButton");
+
+
+    let allReports = [];
 
 
     // =====================================
@@ -195,6 +563,19 @@
 
 
     // =====================================
+    // ADMIN MESSAGE
+    // =====================================
+
+    function showAdminMessage(text, type) {
+
+      adminMessage.textContent = text;
+
+      adminMessage.className = type;
+
+    }
+
+
+    // =====================================
     // CHECK ADMIN
     // =====================================
 
@@ -206,14 +587,21 @@
       } = await supabaseClient.auth.getSession();
 
       if (error) {
+
         showMessage("ログイン状態を確認できませんでした。", "error");
+
         return;
+
       }
 
       if (!session) {
+
         loginPanel.style.display = "block";
+
         adminPanel.style.display = "none";
+
         return;
+
       }
 
       if (session.user.id !== ADMIN_UID) {
@@ -221,19 +609,20 @@
         await supabaseClient.auth.signOut();
 
         loginPanel.style.display = "block";
+
         adminPanel.style.display = "none";
 
         showMessage("管理者権限がありません。", "error");
 
         return;
+
       }
 
       loginPanel.style.display = "none";
+
       adminPanel.style.display = "block";
 
-      adminEmail.textContent = session.user.email;
-
-      showMessage("管理者認証に成功しました！", "success");
+      await loadReports();
 
     }
 
@@ -245,13 +634,18 @@
     loginButton.addEventListener("click", async () => {
 
       const email = emailInput.value.trim();
+
       const password = passwordInput.value;
 
       if (!email || !password) {
 
-        showMessage("メールアドレスとパスワードを入力してください。", "error");
+        showMessage(
+          "メールアドレスとパスワードを入力してください。",
+          "error"
+        );
 
         return;
+
       }
 
       loginButton.disabled = true;
@@ -306,14 +700,252 @@
       await supabaseClient.auth.signOut();
 
       loginPanel.style.display = "block";
+
       adminPanel.style.display = "none";
 
       emailInput.value = "";
+
       passwordInput.value = "";
 
       showMessage("ログアウトしました。", "success");
 
     });
+
+
+    // =====================================
+    // LOAD REPORTS
+    // =====================================
+
+    async function loadReports() {
+
+      reportList.innerHTML = `
+        <div class="empty-message">
+          報告を読み込んでいます...
+        </div>
+      `;
+
+      refreshButton.disabled = true;
+
+      try {
+
+        const {
+          data,
+          error
+        } = await supabaseClient
+          .from("bug_reports")
+          .select(`
+            id,
+            game_id,
+            category,
+            description,
+            device,
+            browser,
+            status,
+            created_at
+          `)
+          .order("created_at", {
+            ascending: false
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        allReports = data || [];
+
+        updateSummary();
+
+        renderReports();
+
+        showAdminMessage(
+          "報告一覧を更新しました。",
+          "success"
+        );
+
+      } catch (error) {
+
+        console.error(error);
+
+        reportList.innerHTML = `
+          <div class="empty-message">
+            報告の取得に失敗しました。
+          </div>
+        `;
+
+        showAdminMessage(
+          "エラー：" + error.message,
+          "error"
+        );
+
+      } finally {
+
+        refreshButton.disabled = false;
+
+      }
+
+    }
+
+
+    // =====================================
+    // UPDATE SUMMARY
+    // =====================================
+
+    function updateSummary() {
+
+      document.getElementById("totalCount").textContent =
+        allReports.length;
+
+      document.getElementById("pendingCount").textContent =
+        allReports.filter(report => report.status === "未対応").length;
+
+      document.getElementById("progressCount").textContent =
+        allReports.filter(report => report.status === "対応中").length;
+
+      document.getElementById("fixedCount").textContent =
+        allReports.filter(report => report.status === "修正済み").length;
+
+    }
+
+
+    // =====================================
+    // RENDER REPORTS
+    // =====================================
+
+    function renderReports() {
+
+      const selectedGame = gameFilter.value;
+
+      const selectedStatus = statusFilter.value;
+
+      const filteredReports = allReports.filter(report => {
+
+        const gameMatch =
+          selectedGame === "ALL" ||
+          report.game_id === selectedGame;
+
+        const statusMatch =
+          selectedStatus === "ALL" ||
+          report.status === selectedStatus;
+
+        return gameMatch && statusMatch;
+
+      });
+
+
+      if (filteredReports.length === 0) {
+
+        reportList.innerHTML = `
+          <div class="empty-message">
+            該当するバグ報告はありません。
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      reportList.innerHTML = filteredReports.map(report => {
+
+        const date = new Date(report.created_at);
+
+        const formattedDate = date.toLocaleString("ja-JP", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        const status = report.status || "未対応";
+
+        return `
+
+          <div class="report-card">
+
+            <div class="report-top">
+
+              <span class="report-game">
+                ${escapeHTML(report.game_id)}
+              </span>
+
+              <span class="report-date">
+                ${formattedDate}
+              </span>
+
+            </div>
+
+
+            <span class="report-category">
+              ${escapeHTML(report.category)}
+            </span>
+
+
+            <div class="report-description">${escapeHTML(report.description)}</div>
+
+
+            <div class="report-info">
+
+              <span>
+                端末：${escapeHTML(report.device)}
+              </span>
+
+              <span>
+                ブラウザ：${escapeHTML(report.browser)}
+              </span>
+
+              <span class="report-status status-${status}">
+                ${escapeHTML(status)}
+              </span>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+    }
+
+
+    // =====================================
+    // ESCAPE HTML
+    // =====================================
+
+    function escapeHTML(value) {
+
+      return String(value ?? "").replace(/[&<>"']/g, char => {
+
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        };
+
+        return entities[char];
+
+      });
+
+    }
+
+
+    // =====================================
+    // FILTER EVENTS
+    // =====================================
+
+    gameFilter.addEventListener("change", renderReports);
+
+    statusFilter.addEventListener("change", renderReports);
+
+
+    // =====================================
+    // REFRESH
+    // =====================================
+
+    refreshButton.addEventListener("click", loadReports);
 
 
     // =====================================
@@ -325,4 +957,5 @@
   </script>
 
 </body>
+
 </html>
